@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <title>Keyboard Tester</title>
+  <style>
+    body { background: #1e1e2f; color: white; height: 100vh; display: flex; flex-direction: column; justify-content: center; align-items: center; margin: 0; }
+    .key { padding: 20px; margin: 10px; background: #2f3542; border-radius: 12px; min-width: 60px; text-align: center; transition: 0.2s; }
+    .key.pressed { background: #00d2d3; transform: scale(0.95); }
+  </style>
+</head>
+<body>
+  <h2>Press any key</h2>
+  <div id="pressed">Key: -</div>
+  <div id="keys"></div>
+  <script>
+    document.addEventListener('keydown', e => {
+      document.getElementById('pressed').textContent = `Key: ${e.key.toUpperCase()} (Code: ${e.code})`;
+      let key = document.querySelector(`.key[data-code="${e.code}"]`);
+      if(!key) {
+        key = document.createElement('div');
+        key.className = 'key';
+        key.dataset.code = e.code;
+        key.textContent = e.key.toUpperCase();
+        document.getElementById('keys').appendChild(key);
+      }
+      key.classList.add('pressed');
+      setTimeout(() => key.classList.remove('pressed'), 200);
+    });
+  </script>
+</body>
+</html>
